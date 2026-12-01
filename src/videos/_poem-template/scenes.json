@@ -1,0 +1,6 @@
+[
+  {"name": "i01-desert", "seed": 101, "cast": [], "scene": "vast desert at sunset, distant bedouin tents, wind blowing sand, wide shot"},
+  {"name": "i02-poet-tent", "seed": 102, "cast": ["poet"], "ref": "poet", "ref_scale": 0.55, "scene": "sitting in front of his tent at dusk, smoke of war far behind him, medium shot"},
+  {"name": "r01-horse", "seed": 103, "cast": ["horse"], "scene": "rearing up on hind legs, full body, side view, desert camp, goat-hair tents, dust cloud, harsh sunlight"},
+  {"name": "r02-ride", "seed": 104, "cast": ["poet", "horse"], "ref": "poet", "ref_scale": 0.5, "scene": "horseback riding, riding the horse at full gallop, cloak flowing, dust, full body, side view"}
+]

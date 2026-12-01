@@ -1,0 +1,19 @@
+{
+  "_note": "Fixed character descriptions, reused word for word in every prompt (tools/poem-film/build_jobs.py). Reference images go in public/__SLUG__/characters/.",
+  "style": "anime screencap, anime coloring, cel shading, thick lineart, seinen, realistic, realistic proportions, muted desaturated colors, hard shadows",
+  "negative": "glowing, ethereal, angelic, bloom, soft focus, painterly, oil painting, silky hair, bishounen, pretty, smooth skin, makeup, lowres, bad anatomy, bad hands, extra fingers, deformed, text, logo, signature, watermark, blurry, worst quality, low quality, low score, bad score, average score, modern clothing, glasses, chibi, gold jewelry",
+  "characters": {
+    "poet": {
+      "tag": "1boy",
+      "prompt": "old man, 70 years old, arab bedouin chieftain, grey-white beard, coarse beard, gaunt face, deep wrinkles, sunburned leathery skin, stern expression, plain worn white turban, coarse dark brown wool cloak, dusty beige robe, leather belt",
+      "ref_image": "public/__SLUG__/characters/poet.png",
+      "extra_negative": "smile, smirk, grin"
+    },
+    "horse": {
+      "kind": "horse",
+      "prompt": "massive powerful black arabian war stallion, huge muscular body, thick muscular neck, broad chest, strong defined leg muscles, fierce wild eyes, flared nostrils, long wild black mane, rope halter",
+      "short": "black horse with long black mane",
+      "extra_negative": "brown horse, white horse"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "narration": {
+    "src": "work/harith/narration-raw.mp3",
+    "dest": "public/audio/narration-blend.mp3"
+  },
+  "recitation": {
+    "src": "مرثية الحارث بن عباد في ابنه بجير _ إلقاء_ عبدالله العنزي #بودكاست_اسمار #أدب #شعر #أدبيات [ceccRzx_d04].mp3",
+    "trim_start": 3,
+    "dest": "public/audio/recitation-blend.mp3"
+  },
+  "music": [
+    {
+      "src": "work/harith/music/m1-intro-lament.wav",
+      "dest": "public/harith/audio/m1-intro-lament.mp3",
+      "lufs": -17
+    },
+    {
+      "src": "work/harith/music/m2-poem-grief.wav",
+      "dest": "public/harith/audio/m2-poem-grief.mp3",
+      "lufs": -19
+    },
+    {
+      "src": "work/harith/music/m3-poem-war.wav",
+      "dest": "public/harith/audio/m3-poem-war.mp3",
+      "lufs": -18
+    }
+  ],
+  "speech_out": "src/videos/harith/speech.json"
+}

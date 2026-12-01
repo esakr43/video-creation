@@ -1,0 +1,10 @@
+{
+  "narration": {"src": "work/__SLUG__/narration-raw.mp3", "dest": "public/__SLUG__/audio/narration.mp3"},
+  "recitation": {"src": "work/__SLUG__/recitation-original.mp3", "trim_start": 0, "dest": "public/__SLUG__/audio/recitation.mp3"},
+  "music": [
+    {"src": "work/__SLUG__/music/m1-intro-lament.wav", "dest": "public/__SLUG__/audio/m1-intro-lament.mp3", "lufs": -17},
+    {"src": "work/__SLUG__/music/m2-poem-grief.wav", "dest": "public/__SLUG__/audio/m2-poem-grief.mp3", "lufs": -19},
+    {"src": "work/__SLUG__/music/m3-poem-war.wav", "dest": "public/__SLUG__/audio/m3-poem-war.mp3", "lufs": -18}
+  ],
+  "speech_out": "src/videos/__SLUG__/speech.json"
+}

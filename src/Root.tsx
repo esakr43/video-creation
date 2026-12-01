@@ -4,6 +4,7 @@ import { PoemFilm } from "./poem-film/PoemFilm";
 import { totalSeconds } from "./poem-film/shots";
 import { AI_JOBS_DURATION, AiJobsReel, FPS } from "./videos/AiJobsReel";
 import { HARITH } from "./videos/harith/config";
+// poem-film imports: new videos are added above this line
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -19,6 +20,7 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
         />
+        {/* poem-film compositions: new videos are added above this line */}
       </Folder>
       <Folder name="Reels">
         <Composition

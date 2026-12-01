@@ -1,0 +1,12 @@
+# Image generation (Animagine XL 4.0 + IP-Adapter), music (MusicGen) and audio tools. CPU is fine.
+torch==2.15.0
+diffusers==0.43.0
+transformers==5.24.1
+accelerate==1.16.0
+compel==2.5.1
+peft==0.22.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0

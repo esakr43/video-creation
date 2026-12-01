@@ -1,0 +1,8 @@
+[
+  {"name": "m1-intro-lament", "seconds": 82, "seed": 11,
+   "prompt": "slow sad cinematic middle eastern score, solo oud melody, low cello drone, soft desert wind, ancient arabian tragedy, melancholic, sparse, no drums, 60 bpm"},
+  {"name": "m2-poem-grief", "seconds": 90, "seed": 22,
+   "prompt": "mournful arabic lament, ney flute and oud, warm strings, quiet frame drum heartbeat, grief and rising tension, cinematic film score, 70 bpm"},
+  {"name": "m3-poem-war", "seconds": 114, "seed": 33,
+   "prompt": "epic middle eastern war anthem, heavy war drums, darbuka and frame drums, intense strings, deep male choir, oud riffs, revenge, battle preparation, building intensity, cinematic, 90 bpm"}
+]

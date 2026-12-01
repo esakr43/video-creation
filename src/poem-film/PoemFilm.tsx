@@ -228,8 +228,8 @@ const Sound: React.FC<{ readonly c: PoemFilmConfig }> = ({ c }) => {
   const s = c.sound;
   const poemStart = c.recitation.start;
   const narrationEnd = c.narration.duration;
-  const war = lineAt(c, s.warLine);
   const end = totalSeconds(c);
+  const war = s.warLine < c.lines.length ? lineAt(c, s.warLine) : end;
   const griefStart = narrationEnd - 3;
   const duck = useMemo(
     () =>

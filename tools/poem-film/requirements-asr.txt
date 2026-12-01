@@ -1,0 +1,4 @@
+# Word-level transcription (Whisper large-v3-turbo, int8 on CPU).
+faster-whisper==1.2.1
+ctranslate2==4.9.1
+numpy==2.5.5
