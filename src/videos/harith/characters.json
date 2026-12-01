@@ -1,0 +1,26 @@
+{
+  "_note": "Fixed character descriptions for Animagine XL 4.0. Reuse them word for word in every scene prompt so characters stay consistent. References: public/harith/characters/*.png",
+  "style": "anime screencap, anime coloring, cel shading, thick lineart, seinen, realistic, realistic proportions, muted desaturated colors, hard shadows",
+  "negative": "glowing, ethereal, angelic, bloom, soft focus, painterly, oil painting, silky hair, bishounen, pretty, smooth skin, makeup, lowres, bad anatomy, bad hands, extra fingers, deformed, text, logo, signature, watermark, blurry, worst quality, low quality, low score, bad score, average score, modern clothing, glasses, chibi, gold jewelry",
+  "characters": {
+    "harith": {
+      "reference": "harith.png (seed 4417)",
+      "prompt": "old man, 70 years old, arab bedouin chieftain, grey-white beard, coarse beard, grey mustache, gaunt face, sunken cheeks, hooked nose, deep wrinkles, sunburned leathery skin, tired heavy-lidded eyes, stern expression, plain worn white turban, coarse dark brown wool cloak, frayed fabric, dusty beige robe, leather belt"
+    },
+    "bujayr": {
+      "reference": "bujayr.png (seed 2291, beard added by inpainting)",
+      "prompt": "young man, 18 years old, arab bedouin, thin face, light short sparse beard, thin mustache, short messy black curly hair, sunburned brown skin, dust on face, earnest eyes, plain off-white headwrap, rough linen robe, dark blue sash"
+    },
+    "muhalhil": {
+      "reference": "muhalhil.png (seed 9031)",
+      "prompt": "middle-aged man, 45 years old, arab warrior, tall imposing broad-shouldered powerful build, long wild messy black hair, thick long black beard, scar across nose bridge, sharp cold eyes, grim expression, frowning, closed mouth, tan weathered skin, grey woven shawl over black wool cloak, worn chainmail, dark red sash, leather bracers",
+      "sword": "only when the scene needs it: normal-sized curved arab sword in scabbard at left hip, hanging from belt",
+      "extra_negative": "smile, smirk, grin, oversized sword, giant sword, sword on back, sword on shoulder, small body, short"
+    },
+    "naama": {
+      "reference": "naama.png (seed 7742)",
+      "prompt": "massive powerful black arabian war stallion, huge muscular body, thick muscular neck, broad chest, bulging defined leg muscles, visible veins, fierce wild eyes, flared nostrils, white star marking on forehead, long wild black mane, rope halter",
+      "extra_negative": "slender, thin legs, pony, unicorn, horn, wings, extra legs"
+    }
+  }
+}
