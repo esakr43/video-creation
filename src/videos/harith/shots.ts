@@ -79,7 +79,7 @@ const POEM_IMAGES: readonly (readonly string[])[] = [
   ["naama-b", "s27-captives"],
   ["r12-hand-saddle", "s28-portrait"],
   ["r13-army", "i16b-sandal"],
-  ["r14-mount", "s30-elders"],
+  ["r14-mount", "p08a-tear"],
   ["r15-ride", "p04b-bujayr-cavalry"],
   ["w32-armor"],
   ["w33-facing", "p05a-clash"],
