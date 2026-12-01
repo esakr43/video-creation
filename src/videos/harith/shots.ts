@@ -67,7 +67,7 @@ const POEM_IMAGES: readonly (readonly string[])[] = [
   ["p16-shroud"],
   // "قربا مربط النعامة مني": al-Naama gets ready a step further each time.
   ["r01-untie", "s17-fire"],
-  ["r02-led", "s18-hilt"],
+  ["naama-a", "s18-hilt"],
   ["r03-hoof", "s19-wailing"],
   ["r04-stroke", "s20-spears"],
   ["r05-saddle", "s21-nightride"],
@@ -76,7 +76,7 @@ const POEM_IMAGES: readonly (readonly string[])[] = [
   ["naama-d", "s24-elders"],
   ["r09-eye", "p14-fist"],
   ["r10-mane", "s26-banners"],
-  ["naama-c", "s27-captives"],
+  ["naama-b", "s27-captives"],
   ["r12-hand-saddle", "s28-portrait"],
   ["r13-army", "i16b-sandal"],
   ["r14-mount", "s30-elders"],
