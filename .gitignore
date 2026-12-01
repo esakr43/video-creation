@@ -8,3 +8,4 @@ out
 
 # Raw sources and intermediate files of poem films (large, and recordings may not be ours to publish).
 work/
+__pycache__/
