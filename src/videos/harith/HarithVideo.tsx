@@ -12,6 +12,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { LINES, type TimedLine } from "./lines";
+import speech from "./speech.json";
 import {
   NARRATION_DURATION,
   POEM_DURATION,
@@ -192,37 +193,70 @@ const TitleCard: React.FC<{ readonly title: string; readonly subtitle: string }>
 // ---------------------------------------------------------------------------
 // Sound: narration, recitation, three music sections and a few effects.
 // ---------------------------------------------------------------------------
+// Voice activity (seconds, relative to each voice file), used to dip the music under speech.
+const SPEECH: readonly (readonly [number, number])[] = [
+  ...speech.narration.map(([s, e]) => [s, e] as const),
+  ...speech.recitation.map(([s, e]) => [POEM_START + s, POEM_START + e] as const),
+];
+const DUCK = 0.7; // about -3 dB while someone speaks
+const DUCK_ATTACK = 0.2; // seconds the dip starts before speech
+const DUCK_RELEASE = 0.6; // seconds the music takes to come back
+
+/** Music gain at a moment of the video: 1 in silence, DUCK while someone speaks. */
+const duck = (t: number) => {
+  let amount = 0;
+  for (const [s, e] of SPEECH) {
+    if (t < s - DUCK_ATTACK || t > e + DUCK_RELEASE) continue;
+    const a = t < s ? (t - (s - DUCK_ATTACK)) / DUCK_ATTACK : t > e ? 1 - (t - e) / DUCK_RELEASE : 1;
+    amount = Math.max(amount, a);
+    if (amount >= 1) break;
+  }
+  return 1 - (1 - DUCK) * amount;
+};
+
 const Sound: React.FC = () => {
   const { fps } = useVideoConfig();
   const f = (s: number) => Math.round(s * fps);
   const poemWar = POEM_START + LINES[16].start; // first "قربا مربط النعامة"
   const end = TOTAL_SECONDS;
+  // Music sections overlap around the narration -> recitation change so it feels like one piece.
+  const griefStart = NARRATION_DURATION - 3;
+  const music = (from: number, curve: (t: number) => number) => (fr: number) => {
+    const t = from + fr / fps;
+    return curve(t) * duck(t);
+  };
   return (
     <>
-      <Audio name="Narration" src={staticFile("audio/intro-narration.mp3")} volume={0.8} />
+      <Audio name="Narration" src={staticFile("audio/narration-blend.mp3")} />
       <Sequence from={f(POEM_START)} name="Recitation">
-        <Audio src={staticFile("audio/harith-recitation.mp3")} />
+        <Audio src={staticFile("audio/recitation-blend.mp3")} />
       </Sequence>
       <Audio
         name="Music: lament"
         src={staticFile("harith/audio/m1-intro-lament.mp3")}
-        volume={(fr) => interpolate(fr, [0, f(2), f(NARRATION_DURATION - 2), f(POEM_START + 2)], [0, 0.3, 0.3, 0], clamp)}
+        volume={music(0, (t) => interpolate(t, [0, 2, NARRATION_DURATION - 2, POEM_START + 3], [0, 0.27, 0.27, 0], clamp))}
       />
-      <Sequence from={f(POEM_START - 1.5)} name="Music: grief">
+      <Sequence from={f(griefStart)} name="Music: grief">
         <Audio
           src={staticFile("harith/audio/m2-poem-grief.mp3")}
-          volume={(fr) => interpolate(fr, [0, f(2), f(poemWar - POEM_START - 1), f(poemWar - POEM_START + 3)], [0, 0.35, 0.35, 0], clamp)}
+          volume={music(griefStart, (t) =>
+            interpolate(t, [griefStart, griefStart + 3, poemWar - 1, poemWar + 2], [0, 0.31, 0.31, 0], clamp),
+          )}
         />
       </Sequence>
       <Sequence from={f(poemWar - 1)} name="Music: war">
         <Audio
           src={staticFile("harith/audio/m3-poem-war.mp3")}
-          volume={(fr) =>
-            interpolate(fr, [0, f(3), f(end - poemWar - 4), f(end - poemWar)], [0, 0.5, 0.65, 0], clamp)
-          }
+          volume={music(poemWar - 1, (t) =>
+            interpolate(t, [poemWar - 1, poemWar + 2, end - 4, end], [0, 0.45, 0.58, 0], clamp),
+          )}
         />
       </Sequence>
-      <Audio name="Wind" src={staticFile("harith/audio/sfx-wind.mp3")} volume={(fr) => interpolate(fr, [0, f(2), f(NARRATION_DURATION), f(POEM_START + 3)], [0, 0.18, 0.18, 0], clamp)} />
+      <Audio
+        name="Wind"
+        src={staticFile("harith/audio/sfx-wind.mp3")}
+        volume={(fr) => interpolate(fr / fps, [0, 2, POEM_START + 3, POEM_START + 8], [0, 0.18, 0.18, 0], clamp)}
+      />
       {[2.4, 55.6].map((s) => (
         <Sequence key={s} from={f(s - 0.05)} durationInFrames={f(3)} name="Impact">
           <Audio src={staticFile("harith/audio/sfx-impact.mp3")} volume={0.8} />
@@ -236,7 +270,7 @@ const Sound: React.FC = () => {
           <Sequence key={`drum${i}`} from={f(POEM_START + line.start - 0.12)} durationInFrames={f(3.4)} name="War drum">
             <Audio
               src={staticFile(big ? "harith/audio/sfx-drum-double.mp3" : "harith/audio/sfx-drum-boom.mp3")}
-              volume={big ? 0.9 : 0.55}
+              volume={big ? 0.8 : 0.48}
             />
           </Sequence>
         );
