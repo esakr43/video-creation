@@ -218,7 +218,7 @@ const Sound: React.FC = () => {
         <Audio
           src={staticFile("harith/audio/m3-poem-war.mp3")}
           volume={(fr) =>
-            interpolate(fr, [0, f(3), f(end - poemWar - 4), f(end - poemWar)], [0, 0.26, 0.34, 0], clamp)
+            interpolate(fr, [0, f(3), f(end - poemWar - 4), f(end - poemWar)], [0, 0.5, 0.65, 0], clamp)
           }
         />
       </Sequence>
