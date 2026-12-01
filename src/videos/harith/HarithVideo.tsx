@@ -228,6 +228,19 @@ const Sound: React.FC = () => {
           <Audio src={staticFile("harith/audio/sfx-impact.mp3")} volume={0.8} />
         </Sequence>
       ))}
+      {/* War drums: a hit on every "قربا ..." from the first refrain on, double hits on the big turns. */}
+      {LINES.slice(16).map((line, k) => {
+        const i = k + 16;
+        const big = i === 16 || i === 31;
+        return (
+          <Sequence key={`drum${i}`} from={f(POEM_START + line.start - 0.12)} durationInFrames={f(3.4)} name="War drum">
+            <Audio
+              src={staticFile(big ? "harith/audio/sfx-drum-double.mp3" : "harith/audio/sfx-drum-boom.mp3")}
+              volume={big ? 0.9 : 0.55}
+            />
+          </Sequence>
+        );
+      })}
       {[54.0, 76.0, POEM_START + LINES[37].start].map((s) => (
         <Sequence key={s} from={f(s - 0.25)} durationInFrames={f(2)} name="Whoosh">
           <Audio src={staticFile("harith/audio/sfx-whoosh.mp3")} volume={0.6} />
