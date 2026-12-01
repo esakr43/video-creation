@@ -1,28 +1,35 @@
 import { Composition, Folder } from "remotion";
 import "./fonts";
+import { PoemFilm } from "./poem-film/PoemFilm";
+import { totalSeconds } from "./poem-film/shots";
 import { AI_JOBS_DURATION, AiJobsReel, FPS } from "./videos/AiJobsReel";
-import { HarithVideo } from "./videos/harith/HarithVideo";
-import { TOTAL_SECONDS } from "./videos/harith/shots";
+import { HARITH } from "./videos/harith/config";
 
 export const RemotionRoot: React.FC = () => {
   return (
-    <Folder name="Reels">
-      <Composition
-        id="HarithVideo"
-        component={HarithVideo}
-        durationInFrames={Math.round(TOTAL_SECONDS * 30)}
-        fps={30}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="AiJobsReel"
-        component={AiJobsReel}
-        durationInFrames={AI_JOBS_DURATION}
-        fps={FPS}
-        width={1080}
-        height={1920}
-      />
-    </Folder>
+    <>
+      {/* Poem films: a narrated story intro, then the recited poem with every verse on screen. */}
+      <Folder name="PoemFilms">
+        <Composition
+          id="HarithVideo"
+          component={PoemFilm}
+          defaultProps={{ config: HARITH }}
+          durationInFrames={Math.round(totalSeconds(HARITH) * HARITH.fps)}
+          fps={HARITH.fps}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
+      <Folder name="Reels">
+        <Composition
+          id="AiJobsReel"
+          component={AiJobsReel}
+          durationInFrames={AI_JOBS_DURATION}
+          fps={FPS}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
+    </>
   );
 };

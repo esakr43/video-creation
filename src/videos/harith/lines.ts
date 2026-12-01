@@ -4,15 +4,7 @@
 // - "يا بني تغلب" مكررة، وبيت "لبجير فداه عمي وخالي" مكرر
 // - بداية "قرباها وقربا لأمتي" الأولى تُركت كما قيلت
 // - بيت "رب جيش لقيته..." غير موجود في التسجيل فحُذف
-export type TimedLine = {
-  readonly sadr: string;
-  readonly ajuz: string;
-  /** Seconds into the recitation audio. */
-  readonly start: number;
-  readonly end: number;
-  /** When the second half starts, if known. */
-  readonly ajuzAt?: number;
-};
+import type { TimedLine } from "../../poem-film/types";
 
 export const RECITATION_DURATION = 188.9;
 
