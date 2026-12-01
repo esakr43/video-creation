@@ -199,19 +199,19 @@ const Sound: React.FC = () => {
   const end = TOTAL_SECONDS;
   return (
     <>
-      <Audio src={staticFile("audio/intro-narration.mp3")} />
+      <Audio name="Narration" src={staticFile("audio/intro-narration.mp3")} volume={0.8} />
       <Sequence from={f(POEM_START)} name="Recitation">
         <Audio src={staticFile("audio/harith-recitation.mp3")} />
       </Sequence>
       <Audio
         name="Music: lament"
         src={staticFile("harith/audio/m1-intro-lament.mp3")}
-        volume={(fr) => interpolate(fr, [0, f(2), f(NARRATION_DURATION - 2), f(POEM_START + 2)], [0, 0.22, 0.22, 0], clamp)}
+        volume={(fr) => interpolate(fr, [0, f(2), f(NARRATION_DURATION - 2), f(POEM_START + 2)], [0, 0.3, 0.3, 0], clamp)}
       />
       <Sequence from={f(POEM_START - 1.5)} name="Music: grief">
         <Audio
           src={staticFile("harith/audio/m2-poem-grief.mp3")}
-          volume={(fr) => interpolate(fr, [0, f(2), f(poemWar - POEM_START - 1), f(poemWar - POEM_START + 3)], [0, 0.2, 0.2, 0], clamp)}
+          volume={(fr) => interpolate(fr, [0, f(2), f(poemWar - POEM_START - 1), f(poemWar - POEM_START + 3)], [0, 0.35, 0.35, 0], clamp)}
         />
       </Sequence>
       <Sequence from={f(poemWar - 1)} name="Music: war">
@@ -222,7 +222,7 @@ const Sound: React.FC = () => {
           }
         />
       </Sequence>
-      <Audio name="Wind" src={staticFile("harith/audio/sfx-wind.mp3")} volume={(fr) => interpolate(fr, [0, f(2), f(NARRATION_DURATION), f(POEM_START + 3)], [0, 0.35, 0.35, 0], clamp)} />
+      <Audio name="Wind" src={staticFile("harith/audio/sfx-wind.mp3")} volume={(fr) => interpolate(fr, [0, f(2), f(NARRATION_DURATION), f(POEM_START + 3)], [0, 0.18, 0.18, 0], clamp)} />
       {[2.4, 55.6].map((s) => (
         <Sequence key={s} from={f(s - 0.05)} durationInFrames={f(3)} name="Impact">
           <Audio src={staticFile("harith/audio/sfx-impact.mp3")} volume={0.8} />
