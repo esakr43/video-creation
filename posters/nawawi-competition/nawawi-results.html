@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نتيجة مسابقة الإمام النووي — شباب البيت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@500;600;700;800;900&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --em-950: #021912;
+    --em-900: #03241a;
+    --em-800: #05301f;
+    --em-700: #083d2e;
+    --em-600: #0c4c39;
+    --em-500: #11604a;
+    --gold: #d6b25e;
+    --gold-hi: #f6e3a1;
+    --gold-lo: #a47c2c;
+    --cream: #fbf4e2;
+    --cream-dim: #e6dcc0;
+    --silver-hi: #f1f5f8;
+    --silver: #c3ccd3;
+    --bronze-hi: #f5cba3;
+    --bronze: #cd8a52;
+
+    --f-display: 'Amiri', 'Traditional Arabic', 'Times New Roman', serif;
+    --f-kufi: 'Reem Kufi', 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+    --f-body: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif;
+
+    --gold-grad: linear-gradient(135deg, #fff4c8 0%, #f3d37a 28%, #d4a93a 58%, #b8892a 78%, #efcd70 100%);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { background: var(--em-950); }
+  body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 16px;
+    font-family: var(--f-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  html.export body { padding: 0; }
+
+  /* ───────────── Poster canvas ───────────── */
+  .poster {
+    --h: 1350px;
+    position: relative;
+    flex: none;
+    width: 1080px;
+    height: var(--h);
+    zoom: var(--fit, 1);
+    overflow: hidden;
+    color: var(--cream);
+    background:
+      radial-gradient(ellipse 75% 42% at 50% 36%, rgba(28, 128, 96, .55) 0%, rgba(28, 128, 96, 0) 70%),
+      radial-gradient(ellipse 120% 90% at 50% 40%, #0b4a37 0%, #07382a 45%, #04281d 78%, #031e16 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 64px 66px 56px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* geometric pattern: 8-point stars (khatam) lattice */
+  .pattern {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23d6b25e' stroke-width='1'%3E%3Cpolygon points='45,0 58.18,13.18 76.82,13.18 76.82,31.82 90,45 76.82,58.18 76.82,76.82 58.18,76.82 45,90 31.82,76.82 13.18,76.82 13.18,58.18 0,45 13.18,31.82 13.18,13.18 31.82,13.18'/%3E%3Crect x='31.82' y='31.82' width='26.36' height='26.36' transform='rotate(45 45 45)'/%3E%3Cpath d='M0 0L13.18 13.18M90 0L76.82 13.18M0 90L13.18 76.82M90 90L76.82 76.82'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 90px 90px;
+    background-position: center 12px;
+    opacity: .13;
+    -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, rgba(0,0,0,.18) 35%, #000 100%);
+            mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, rgba(0,0,0,.18) 35%, #000 100%);
+  }
+
+  /* ───────────── Frame ───────────── */
+  .frame {
+    position: absolute;
+    inset: 22px;
+    border: 2px solid rgba(214, 178, 94, .85);
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .frame::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(214, 178, 94, .4);
+    border-radius: 2px;
+  }
+  .corner { position: absolute; width: 110px; height: 110px; overflow: visible; }
+  .corner.tl { top: -2px; left: -2px; }
+  .corner.tr { top: -2px; right: -2px; transform: scaleX(-1); }
+  .corner.bl { bottom: -2px; left: -2px; transform: scaleY(-1); }
+  .corner.br { bottom: -2px; right: -2px; transform: scale(-1, -1); }
+  .medallion { position: absolute; left: 50%; width: 52px; height: 52px; transform: translateX(-50%); overflow: visible; }
+  .medallion.top { top: -29px; }
+  .medallion.bottom { bottom: -29px; }
+
+  /* ───────────── Header ───────────── */
+  .head { position: relative; z-index: 1; text-align: center; }
+  .kicker {
+    display: flex; align-items: center; justify-content: center; gap: 18px;
+    font-family: var(--f-body); font-weight: 700; font-size: 23px; line-height: 1.5; color: var(--gold-hi);
+  }
+  .kicker .rule { width: 120px; height: 1.5px; background: linear-gradient(to left, rgba(214,178,94,0), var(--gold)); }
+  .kicker .rule.r { background: linear-gradient(to right, rgba(214,178,94,0), var(--gold)); }
+  .kicker .gem { width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg); flex: none; }
+
+  .title { margin-top: 6px; line-height: 1; font-weight: 400; }
+  .title .t-small {
+    display: block;
+    font-family: var(--f-kufi); font-weight: 600; font-size: 48px; line-height: 1.15;
+    color: var(--cream);
+  }
+  .title .t-big {
+    display: inline-block;
+    font-family: var(--f-display); font-weight: 700; font-size: 120px; line-height: 1;
+    padding: 6px 24px 40px;
+    margin: -14px 0 -16px;
+    background: linear-gradient(180deg, #fff6d2 0%, #f4d983 34%, #d9ad44 62%, #b98a2c 82%, #e9c565 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 0 rgba(2, 25, 18, .55)) drop-shadow(0 10px 22px rgba(0, 0, 0, .35));
+  }
+  .audience {
+    margin-top: 16px;
+    display: inline-flex; align-items: center; gap: 14px;
+  }
+  .audience .tag {
+    font-family: var(--f-body); font-weight: 800; font-size: 25px; line-height: 1.2;
+    color: var(--em-800);
+    background: var(--gold-grad);
+    padding: 7px 36px 9px;
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 6px 16px rgba(0,0,0,.28);
+  }
+  .audience svg { width: 64px; height: 14px; flex: none; }
+
+  /* ───────────── Shared ───────────── */
+  .rank-label { font-family: var(--f-kufi); font-weight: 600; line-height: 1.2; }
+  .amount { white-space: nowrap; font-family: var(--f-body); line-height: 1; }
+  .amount b { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  /* ───────────── First place ───────────── */
+  .champion { position: relative; z-index: 1; padding-top: 12px; }
+  .champ-card {
+    position: relative;
+    display: flex; align-items: center; gap: 30px;
+    min-height: 212px;
+    padding: 22px 34px 22px 30px;
+    border-radius: 30px;
+    border: 2.5px solid transparent;
+    background:
+      radial-gradient(ellipse 45% 85% at 86% 50%, rgba(246, 227, 161, .22), rgba(246, 227, 161, 0) 70%) padding-box,
+      linear-gradient(150deg, #16775a 0%, #0d5240 48%, #083a2c 100%) padding-box,
+      linear-gradient(135deg, #fff1bf, #d9b04f 30%, #8f6a1c 55%, #f3d684 80%, #b88a2c) border-box;
+    box-shadow:
+      0 0 0 7px rgba(214, 178, 94, .10),
+      0 0 60px rgba(246, 210, 120, .20),
+      0 24px 50px rgba(0, 0, 0, .38);
+  }
+  .champ-medal { flex: none; width: 156px; height: 234px; margin: -58px 0 -34px; position: relative; }
+  .champ-medal::before {
+    content: ""; position: absolute; inset: 30px -30px 0;
+    background: radial-gradient(circle at 50% 62%, rgba(255, 228, 140, .45), rgba(255, 228, 140, 0) 62%);
+  }
+  .champ-medal svg { position: relative; width: 100%; height: 100%; display: block; overflow: visible; }
+  .champ-info { flex: 1; min-width: 0; }
+  .champ-info .rank-label { font-size: 36px; color: var(--gold-hi); display: flex; align-items: center; gap: 12px; }
+  .champ-info .rank-label::after { content: ""; flex: 1; max-width: 150px; height: 1.5px; background: linear-gradient(to left, rgba(214,178,94,0), var(--gold)); }
+  .champ-name {
+    font-family: var(--f-body); font-weight: 800; font-size: 84px; line-height: 1.22;
+    color: #fffaf0;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, .35);
+    white-space: nowrap;
+  }
+  .champ-prize {
+    flex: none;
+    width: 196px;
+    padding: 18px 10px 20px;
+    text-align: center;
+    border-radius: 24px;
+    background: var(--gold-grad);
+    color: var(--em-800);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.65), inset 0 -3px 0 rgba(120, 85, 15, .35), 0 12px 26px rgba(0,0,0,.35);
+    position: relative;
+  }
+  .champ-prize::before {
+    content: ""; position: absolute; inset: 6px; border-radius: 19px;
+    border: 1px solid rgba(5, 48, 31, .28);
+  }
+  .champ-prize b { display: block; font-family: var(--f-body); font-weight: 900; font-size: 78px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .champ-prize span { display: block; font-family: var(--f-body); font-weight: 800; font-size: 30px; line-height: 1.1; margin-top: 4px; }
+
+  .sparkle { position: absolute; width: 22px; height: 22px; fill: var(--gold-hi); opacity: .9; }
+
+  /* ───────────── Second & third ───────────── */
+  .tier2 { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .card {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .podium {
+    padding: 18px 26px 12px;
+    border: 1.5px solid var(--metal-line);
+    background:
+      radial-gradient(ellipse 70% 60% at 85% 0%, var(--metal-glow), rgba(0,0,0,0) 70%),
+      linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+    box-shadow: 0 16px 34px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08);
+    display: flex; flex-direction: column;
+  }
+  .podium::before {
+    content: ""; position: absolute; top: 0; right: 0; left: 0; height: 5px;
+    background: var(--metal-bar);
+  }
+  .podium.silver {
+    --metal-line: rgba(195, 204, 211, .55);
+    --metal-glow: rgba(214, 224, 232, .16);
+    --metal-bar: linear-gradient(90deg, #8e99a3, #f4f7f9 50%, #8e99a3);
+    --metal-text: var(--silver-hi);
+  }
+  .podium.bronze {
+    --metal-line: rgba(205, 138, 82, .6);
+    --metal-glow: rgba(234, 168, 107, .17);
+    --metal-bar: linear-gradient(90deg, #8c4f22, #f5cba3 50%, #8c4f22);
+    --metal-text: var(--bronze-hi);
+  }
+  .podium .card-head { display: flex; align-items: center; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid rgba(214,178,94,.22); }
+  .podium .card-head svg { width: 78px; height: 96px; flex: none; margin: -6px 0 -14px; overflow: visible; }
+  .podium .rank-label { font-size: 37px; color: var(--metal-text); }
+  .podium .medal-name { font-family: var(--f-body); font-weight: 600; font-size: 19px; color: rgba(251,244,226,.62); line-height: 1.3; }
+
+  .names { list-style: none; }
+  .podium .names { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 6px; }
+  .names li { display: flex; align-items: baseline; gap: 12px; }
+  .names .nm { font-family: var(--f-body); white-space: nowrap; color: var(--cream); }
+  .names .lead { flex: 1; min-width: 14px; border-bottom: 2px dotted rgba(214,178,94,.38); transform: translateY(-7px); }
+  .names .amount { color: var(--gold-hi); }
+  .names .amount span { font-weight: 700; color: var(--gold); }
+
+  .podium .names li { padding: 3px 0; }
+  .podium .names .nm { font-weight: 700; font-size: 30px; line-height: 1.45; }
+  .podium .names .amount b { font-size: 30px; }
+  .podium .names .amount span { font-size: 21px; margin-right: 5px; }
+
+  /* ───────────── Fourth to sixth ───────────── */
+  .tier3 { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .plain {
+    padding: 14px 18px 10px;
+    border: 1px solid rgba(214, 178, 94, .3);
+    background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.018));
+    display: flex; flex-direction: column;
+  }
+  .plain .card-head { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(214,178,94,.2); }
+  .plain .card-head svg { width: 46px; height: 46px; flex: none; }
+  .plain .rank-label { font-size: 27px; color: var(--gold-hi); }
+  .plain .names { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 4px; }
+  .plain .names li { padding: 2px 0; gap: 7px; }
+  .plain .names .nm { font-weight: 600; font-size: 22px; line-height: 1.5; color: #f3ead2; }
+  .plain .names .lead { min-width: 8px; border-bottom-width: 1.5px; transform: translateY(-6px); border-color: rgba(214,178,94,.3); }
+  .plain .names .amount b { font-size: 22px; }
+  .plain .names .amount span { font-size: 15px; margin-right: 4px; }
+
+  /* ───────────── Closing ───────────── */
+  .closing { position: relative; z-index: 1; text-align: center; }
+  .closing .orn { display: block; width: 360px; height: 22px; margin: 0 auto 4px; }
+  .closing p { font-family: var(--f-display); line-height: 1.3; }
+  .closing .c1 {
+    display: block; font-weight: 700; font-size: 47px; color: var(--gold-hi);
+    text-shadow: 0 3px 14px rgba(0,0,0,.35);
+  }
+  .closing .c2 { display: block; font-weight: 400; font-size: 34px; color: var(--cream-dim); }
+
+  /* ───────────── Print: A4, full bleed ───────────── */
+  @page { size: A4; margin: 0; }
+  @media print {
+    html, body { width: 210mm; height: 297mm; overflow: hidden; background: #031e16; }
+    body { padding: 0; display: block; min-height: 0; }
+    .poster {
+      --h: 1527px;                 /* 297mm at the 1080px = 210mm scale */
+      zoom: 0.734889 !important;    /* 1080px → 210mm */
+      padding-top: 96px; padding-bottom: 84px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- shared SVG paint servers (kept rendered: display:none would break the gradients) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4c8"/><stop offset=".28" stop-color="#f3d37a"/>
+      <stop offset=".58" stop-color="#d4a93a"/><stop offset=".82" stop-color="#a8791c"/>
+      <stop offset="1" stop-color="#ecc864"/>
+    </linearGradient>
+    <linearGradient id="gGoldRev" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff0b8"/><stop offset=".35" stop-color="#e8c260"/>
+      <stop offset=".75" stop-color="#b3842a"/><stop offset="1" stop-color="#d9ae45"/>
+    </linearGradient>
+    <linearGradient id="gSilver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#e6ebef"/>
+      <stop offset=".6" stop-color="#b9c3cb"/><stop offset=".85" stop-color="#87929c"/>
+      <stop offset="1" stop-color="#dfe5ea"/>
+    </linearGradient>
+    <linearGradient id="gSilverRev" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#d5dce2"/>
+      <stop offset=".8" stop-color="#9aa5ae"/><stop offset="1" stop-color="#c7d0d7"/>
+    </linearGradient>
+    <linearGradient id="gBronze" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe1c4"/><stop offset=".3" stop-color="#eaa86b"/>
+      <stop offset=".6" stop-color="#c27b3f"/><stop offset=".85" stop-color="#874b1f"/>
+      <stop offset="1" stop-color="#e3a46d"/>
+    </linearGradient>
+    <linearGradient id="gBronzeRev" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffd9b5"/><stop offset=".4" stop-color="#dc9a5c"/>
+      <stop offset=".8" stop-color="#9c5a2a"/><stop offset="1" stop-color="#cf8d55"/>
+    </linearGradient>
+    <linearGradient id="gRibbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d5a44"/><stop offset="1" stop-color="#14805f"/>
+    </linearGradient>
+    <linearGradient id="gRibbonRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d5a44"/><stop offset="1" stop-color="#1a8f6b"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<main class="poster" aria-label="نتيجة مسابقة الإمام النووي">
+  <div class="pattern" aria-hidden="true"></div>
+
+  <!-- Frame with corner ornaments -->
+  <div class="frame" aria-hidden="true">
+    <svg class="corner tl" viewBox="0 0 110 110">
+      <path d="M34 100 V34 H100" fill="none" stroke="#d6b25e" stroke-opacity=".75" stroke-width="1.4"/>
+      <path d="M46 78 V46 H78" fill="none" stroke="#d6b25e" stroke-opacity=".4" stroke-width="1"/>
+      <path d="M64 34 A30 30 0 0 1 34 64" fill="none" stroke="#d6b25e" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="96" y="30" width="8" height="8" transform="rotate(45 100 34)" fill="#d6b25e"/>
+      <rect x="30" y="96" width="8" height="8" transform="rotate(45 34 100)" fill="#d6b25e"/>
+      <circle cx="46" cy="46" r="2.6" fill="#d6b25e"/>
+      <polygon points="18.00,2.00 22.69,6.69 29.31,6.69 29.31,13.31 34.00,18.00 29.31,22.69 29.31,29.31 22.69,29.31 18.00,34.00 13.31,29.31 6.69,29.31 6.69,22.69 2.00,18.00 6.69,13.31 6.69,6.69 13.31,6.69" transform="translate(-13 -13)" fill="#05301f" stroke="#d6b25e" stroke-width="1.8"/>
+      <polygon points="21.06,10.61 22.33,13.67 25.39,14.94 24.12,18.00 25.39,21.06 22.33,22.33 21.06,25.39 18.00,24.12 14.94,25.39 13.67,22.33 10.61,21.06 11.88,18.00 10.61,14.94 13.67,13.67 14.94,10.61 18.00,11.88" transform="translate(-13 -13)" fill="#d6b25e"/>
+    </svg>
+    <svg class="corner tr" viewBox="0 0 110 110">
+      <path d="M34 100 V34 H100" fill="none" stroke="#d6b25e" stroke-opacity=".75" stroke-width="1.4"/>
+      <path d="M46 78 V46 H78" fill="none" stroke="#d6b25e" stroke-opacity=".4" stroke-width="1"/>
+      <path d="M64 34 A30 30 0 0 1 34 64" fill="none" stroke="#d6b25e" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="96" y="30" width="8" height="8" transform="rotate(45 100 34)" fill="#d6b25e"/>
+      <rect x="30" y="96" width="8" height="8" transform="rotate(45 34 100)" fill="#d6b25e"/>
+      <circle cx="46" cy="46" r="2.6" fill="#d6b25e"/>
+      <polygon points="18.00,2.00 22.69,6.69 29.31,6.69 29.31,13.31 34.00,18.00 29.31,22.69 29.31,29.31 22.69,29.31 18.00,34.00 13.31,29.31 6.69,29.31 6.69,22.69 2.00,18.00 6.69,13.31 6.69,6.69 13.31,6.69" transform="translate(-13 -13)" fill="#05301f" stroke="#d6b25e" stroke-width="1.8"/>
+      <polygon points="21.06,10.61 22.33,13.67 25.39,14.94 24.12,18.00 25.39,21.06 22.33,22.33 21.06,25.39 18.00,24.12 14.94,25.39 13.67,22.33 10.61,21.06 11.88,18.00 10.61,14.94 13.67,13.67 14.94,10.61 18.00,11.88" transform="translate(-13 -13)" fill="#d6b25e"/>
+    </svg>
+    <svg class="corner bl" viewBox="0 0 110 110">
+      <path d="M34 100 V34 H100" fill="none" stroke="#d6b25e" stroke-opacity=".75" stroke-width="1.4"/>
+      <path d="M46 78 V46 H78" fill="none" stroke="#d6b25e" stroke-opacity=".4" stroke-width="1"/>
+      <path d="M64 34 A30 30 0 0 1 34 64" fill="none" stroke="#d6b25e" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="96" y="30" width="8" height="8" transform="rotate(45 100 34)" fill="#d6b25e"/>
+      <rect x="30" y="96" width="8" height="8" transform="rotate(45 34 100)" fill="#d6b25e"/>
+      <circle cx="46" cy="46" r="2.6" fill="#d6b25e"/>
+      <polygon points="18.00,2.00 22.69,6.69 29.31,6.69 29.31,13.31 34.00,18.00 29.31,22.69 29.31,29.31 22.69,29.31 18.00,34.00 13.31,29.31 6.69,29.31 6.69,22.69 2.00,18.00 6.69,13.31 6.69,6.69 13.31,6.69" transform="translate(-13 -13)" fill="#031e16" stroke="#d6b25e" stroke-width="1.8"/>
+      <polygon points="21.06,10.61 22.33,13.67 25.39,14.94 24.12,18.00 25.39,21.06 22.33,22.33 21.06,25.39 18.00,24.12 14.94,25.39 13.67,22.33 10.61,21.06 11.88,18.00 10.61,14.94 13.67,13.67 14.94,10.61 18.00,11.88" transform="translate(-13 -13)" fill="#d6b25e"/>
+    </svg>
+    <svg class="corner br" viewBox="0 0 110 110">
+      <path d="M34 100 V34 H100" fill="none" stroke="#d6b25e" stroke-opacity=".75" stroke-width="1.4"/>
+      <path d="M46 78 V46 H78" fill="none" stroke="#d6b25e" stroke-opacity=".4" stroke-width="1"/>
+      <path d="M64 34 A30 30 0 0 1 34 64" fill="none" stroke="#d6b25e" stroke-opacity=".5" stroke-width="1"/>
+      <rect x="96" y="30" width="8" height="8" transform="rotate(45 100 34)" fill="#d6b25e"/>
+      <rect x="30" y="96" width="8" height="8" transform="rotate(45 34 100)" fill="#d6b25e"/>
+      <circle cx="46" cy="46" r="2.6" fill="#d6b25e"/>
+      <polygon points="18.00,2.00 22.69,6.69 29.31,6.69 29.31,13.31 34.00,18.00 29.31,22.69 29.31,29.31 22.69,29.31 18.00,34.00 13.31,29.31 6.69,29.31 6.69,22.69 2.00,18.00 6.69,13.31 6.69,6.69 13.31,6.69" transform="translate(-13 -13)" fill="#031e16" stroke="#d6b25e" stroke-width="1.8"/>
+      <polygon points="21.06,10.61 22.33,13.67 25.39,14.94 24.12,18.00 25.39,21.06 22.33,22.33 21.06,25.39 18.00,24.12 14.94,25.39 13.67,22.33 10.61,21.06 11.88,18.00 10.61,14.94 13.67,13.67 14.94,10.61 18.00,11.88" transform="translate(-13 -13)" fill="#d6b25e"/>
+    </svg>
+
+    <svg class="medallion top" viewBox="0 0 48 48">
+      <polygon points="24.00,4.00 29.86,9.86 38.14,9.86 38.14,18.14 44.00,24.00 38.14,29.86 38.14,38.14 29.86,38.14 24.00,44.00 18.14,38.14 9.86,38.14 9.86,29.86 4.00,24.00 9.86,18.14 9.86,9.86 18.14,9.86" fill="#05301f" stroke="#d6b25e" stroke-width="1.6"/>
+      <polygon points="28.21,13.84 29.95,18.05 34.16,19.79 32.42,24.00 34.16,28.21 29.95,29.95 28.21,34.16 24.00,32.42 19.79,34.16 18.05,29.95 13.84,28.21 15.58,24.00 13.84,19.79 18.05,18.05 19.79,13.84 24.00,15.58" fill="#d6b25e"/>
+    </svg>
+    <svg class="medallion bottom" viewBox="0 0 48 48">
+      <polygon points="24.00,4.00 29.86,9.86 38.14,9.86 38.14,18.14 44.00,24.00 38.14,29.86 38.14,38.14 29.86,38.14 24.00,44.00 18.14,38.14 9.86,38.14 9.86,29.86 4.00,24.00 9.86,18.14 9.86,9.86 18.14,9.86" fill="#031e16" stroke="#d6b25e" stroke-width="1.6"/>
+      <polygon points="28.21,13.84 29.95,18.05 34.16,19.79 32.42,24.00 34.16,28.21 29.95,29.95 28.21,34.16 24.00,32.42 19.79,34.16 18.05,29.95 13.84,28.21 15.58,24.00 13.84,19.79 18.05,18.05 19.79,13.84 24.00,15.58" fill="#d6b25e"/>
+    </svg>
+  </div>
+
+  <!-- ═════════ Header ═════════ -->
+  <header class="head">
+    <div class="kicker">
+      <span class="rule"></span><span class="gem"></span>
+      <span>إعلان النتائج</span>
+      <span class="gem"></span><span class="rule r"></span>
+    </div>
+    <h1 class="title">
+      <span class="t-small">مسابقة</span>
+      <span class="t-big">الإمام النووي</span>
+    </h1>
+    <div class="audience">
+      <svg viewBox="0 0 64 14" aria-hidden="true"><path d="M0 7 H44" stroke="#d6b25e" stroke-width="1.5"/><rect x="47" y="2" width="10" height="10" transform="rotate(45 52 7)" fill="none" stroke="#d6b25e" stroke-width="1.5"/><circle cx="62" cy="7" r="2" fill="#d6b25e"/></svg>
+      <span class="tag">لشباب البيت</span>
+      <svg viewBox="0 0 64 14" aria-hidden="true" style="transform:scaleX(-1)"><path d="M0 7 H44" stroke="#d6b25e" stroke-width="1.5"/><rect x="47" y="2" width="10" height="10" transform="rotate(45 52 7)" fill="none" stroke="#d6b25e" stroke-width="1.5"/><circle cx="62" cy="7" r="2" fill="#d6b25e"/></svg>
+    </div>
+  </header>
+
+  <!-- ═════════ 1st place ═════════ -->
+  <section class="champion" aria-label="المركز الأول">
+    <div class="champ-card">
+      <div class="champ-medal" aria-hidden="true">
+        <svg viewBox="0 0 200 300">
+          <polygon points="64,188 100,202 82,288 68,272 50,282" fill="url(#gRibbon)" stroke="#d6b25e" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="136,188 100,202 118,288 132,272 150,282" fill="url(#gRibbonRed)" stroke="#d6b25e" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="100.00,72.00 122.85,94.85 155.15,94.85 155.15,127.15 178.00,150.00 155.15,172.85 155.15,205.15 122.85,205.15 100.00,228.00 77.15,205.15 44.85,205.15 44.85,172.85 22.00,150.00 44.85,127.15 44.85,94.85 77.15,94.85" fill="url(#gGold)" stroke="#8a6414" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="100.00,82.00 119.92,101.92 148.08,101.92 148.08,130.08 168.00,150.00 148.08,169.92 148.08,198.08 119.92,198.08 100.00,218.00 80.08,198.08 51.92,198.08 51.92,169.92 32.00,150.00 51.92,130.08 51.92,101.92 80.08,101.92" fill="none" stroke="#fff3c4" stroke-opacity=".7" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="100" cy="150" r="50" fill="url(#gGoldRev)" stroke="#8a6414" stroke-width="2.5"/>
+          <circle cx="100" cy="150" r="43" fill="none" stroke="#fff3c4" stroke-opacity=".75" stroke-width="1.3" stroke-dasharray="1.5 4.5" stroke-linecap="round"/>
+          <text x="100" y="152" text-anchor="middle" dominant-baseline="central" font-family="Cairo, Tajawal, sans-serif" font-weight="900" font-size="72" fill="#5b3f06">1</text>
+          <!-- crown -->
+          <path d="M50 74 L40 26 L72 52 L100 14 L128 52 L160 26 L150 74 Z" fill="url(#gGold)" stroke="#8a6414" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="46" y="66" width="108" height="18" rx="5" fill="url(#gGold)" stroke="#8a6414" stroke-width="2.5"/>
+          <circle cx="40" cy="25" r="7" fill="url(#gGold)" stroke="#8a6414" stroke-width="2"/>
+          <circle cx="100" cy="12" r="8" fill="url(#gGold)" stroke="#8a6414" stroke-width="2"/>
+          <circle cx="160" cy="25" r="7" fill="url(#gGold)" stroke="#8a6414" stroke-width="2"/>
+          <circle cx="72" cy="75" r="4" fill="#0f6a4f"/>
+          <circle cx="100" cy="75" r="4.5" fill="#0f6a4f"/>
+          <circle cx="128" cy="75" r="4" fill="#0f6a4f"/>
+          <path d="M100 30 L106 46 L100 56 L94 46 Z" fill="#0f6a4f" opacity=".85"/>
+        </svg>
+      </div>
+
+      <div class="champ-info">
+        <div class="rank-label">المركز الأول</div>
+        <div class="champ-name">سامح علي</div>
+      </div>
+
+      <div class="champ-prize">
+        <b>500</b>
+        <span>جنيه</span>
+      </div>
+
+      <svg class="sparkle" style="top:-12px; right:208px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -10 L2.4 -2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4 -2.4Z"/></svg>
+      <svg class="sparkle" style="bottom:-11px; left:250px; width:18px; height:18px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -10 L2.4 -2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4 -2.4Z"/></svg>
+    </div>
+  </section>
+
+  <!-- ═════════ 2nd & 3rd places ═════════ -->
+  <section class="tier2">
+    <article class="card podium silver" aria-label="المركز الثاني">
+      <div class="card-head">
+        <svg viewBox="0 0 200 245" aria-hidden="true">
+          <polygon points="64,138 100,152 82,238 68,222 50,232" fill="url(#gRibbon)" stroke="#c3ccd3" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="136,138 100,152 118,238 132,222 150,232" fill="url(#gRibbonRed)" stroke="#c3ccd3" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="100.00,22.00 122.85,44.85 155.15,44.85 155.15,77.15 178.00,100.00 155.15,122.85 155.15,155.15 122.85,155.15 100.00,178.00 77.15,155.15 44.85,155.15 44.85,122.85 22.00,100.00 44.85,77.15 44.85,44.85 77.15,44.85" fill="url(#gSilver)" stroke="#6f7a83" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="100.00,32.00 119.92,51.92 148.08,51.92 148.08,80.08 168.00,100.00 148.08,119.92 148.08,148.08 119.92,148.08 100.00,168.00 80.08,148.08 51.92,148.08 51.92,119.92 32.00,100.00 51.92,80.08 51.92,51.92 80.08,51.92" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="100" cy="100" r="50" fill="url(#gSilverRev)" stroke="#6f7a83" stroke-width="3"/>
+          <text x="100" y="103" text-anchor="middle" dominant-baseline="central" font-family="Cairo, Tajawal, sans-serif" font-weight="900" font-size="76" fill="#3c454d">2</text>
+        </svg>
+        <div>
+          <div class="rank-label">المركز الثاني</div>
+          <div class="medal-name">الميدالية الفضية</div>
+        </div>
+      </div>
+      <ul class="names">
+        <li><span class="nm">مصطفى عبده</span><span class="lead"></span><span class="amount"><b>300</b><span>جنيه</span></span></li>
+        <li><span class="nm">محمد عامر</span><span class="lead"></span><span class="amount"><b>300</b><span>جنيه</span></span></li>
+        <li><span class="nm">مالك عماد</span><span class="lead"></span><span class="amount"><b>300</b><span>جنيه</span></span></li>
+      </ul>
+    </article>
+
+    <article class="card podium bronze" aria-label="المركز الثالث">
+      <div class="card-head">
+        <svg viewBox="0 0 200 245" aria-hidden="true">
+          <polygon points="64,138 100,152 82,238 68,222 50,232" fill="url(#gRibbon)" stroke="#cd8a52" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="136,138 100,152 118,238 132,222 150,232" fill="url(#gRibbonRed)" stroke="#cd8a52" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="100.00,22.00 122.85,44.85 155.15,44.85 155.15,77.15 178.00,100.00 155.15,122.85 155.15,155.15 122.85,155.15 100.00,178.00 77.15,155.15 44.85,155.15 44.85,122.85 22.00,100.00 44.85,77.15 44.85,44.85 77.15,44.85" fill="url(#gBronze)" stroke="#6e3c17" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="100.00,32.00 119.92,51.92 148.08,51.92 148.08,80.08 168.00,100.00 148.08,119.92 148.08,148.08 119.92,148.08 100.00,168.00 80.08,148.08 51.92,148.08 51.92,119.92 32.00,100.00 51.92,80.08 51.92,51.92 80.08,51.92" fill="none" stroke="#ffe7cf" stroke-opacity=".75" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="100" cy="100" r="50" fill="url(#gBronzeRev)" stroke="#6e3c17" stroke-width="3"/>
+          <text x="100" y="103" text-anchor="middle" dominant-baseline="central" font-family="Cairo, Tajawal, sans-serif" font-weight="900" font-size="76" fill="#4d260b">3</text>
+        </svg>
+        <div>
+          <div class="rank-label">المركز الثالث</div>
+          <div class="medal-name">الميدالية البرونزية</div>
+        </div>
+      </div>
+      <ul class="names">
+        <li><span class="nm">ريتاج صقر</span><span class="lead"></span><span class="amount"><b>250</b><span>جنيه</span></span></li>
+        <li><span class="nm">آلاء علي</span><span class="lead"></span><span class="amount"><b>250</b><span>جنيه</span></span></li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ═════════ 4th – 6th places ═════════ -->
+  <section class="tier3">
+    <article class="card plain" aria-label="المركز الرابع">
+      <div class="card-head">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <polygon points="50.00,4.00 63.47,17.47 82.53,17.47 82.53,36.53 96.00,50.00 82.53,63.47 82.53,82.53 63.47,82.53 50.00,96.00 36.53,82.53 17.47,82.53 17.47,63.47 4.00,50.00 17.47,36.53 17.47,17.47 36.53,17.47" fill="#0b4434" stroke="#d6b25e" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="50" r="27" fill="none" stroke="#d6b25e" stroke-opacity=".45" stroke-width="2"/>
+          <text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-family="Cairo, Tajawal, sans-serif" font-weight="800" font-size="40" fill="#f6e3a1">4</text>
+        </svg>
+        <div class="rank-label">المركز الرابع</div>
+      </div>
+      <ul class="names">
+        <li><span class="nm">معاذ صقر</span><span class="lead"></span><span class="amount"><b>200</b><span>جنيه</span></span></li>
+        <li><span class="nm">يوسف محمود</span><span class="lead"></span><span class="amount"><b>200</b><span>جنيه</span></span></li>
+        <li><span class="nm">آدم صقر</span><span class="lead"></span><span class="amount"><b>200</b><span>جنيه</span></span></li>
+      </ul>
+    </article>
+
+    <article class="card plain" aria-label="المركز الخامس">
+      <div class="card-head">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <polygon points="50.00,4.00 63.47,17.47 82.53,17.47 82.53,36.53 96.00,50.00 82.53,63.47 82.53,82.53 63.47,82.53 50.00,96.00 36.53,82.53 17.47,82.53 17.47,63.47 4.00,50.00 17.47,36.53 17.47,17.47 36.53,17.47" fill="#0b4434" stroke="#d6b25e" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="50" r="27" fill="none" stroke="#d6b25e" stroke-opacity=".45" stroke-width="2"/>
+          <text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-family="Cairo, Tajawal, sans-serif" font-weight="800" font-size="40" fill="#f6e3a1">5</text>
+        </svg>
+        <div class="rank-label">المركز الخامس</div>
+      </div>
+      <ul class="names">
+        <li><span class="nm">لوجين عماد</span><span class="lead"></span><span class="amount"><b>150</b><span>جنيه</span></span></li>
+        <li><span class="nm">عمر حمدي</span><span class="lead"></span><span class="amount"><b>150</b><span>جنيه</span></span></li>
+        <li><span class="nm">أحمد سامح</span><span class="lead"></span><span class="amount"><b>150</b><span>جنيه</span></span></li>
+      </ul>
+    </article>
+
+    <article class="card plain" aria-label="المركز السادس">
+      <div class="card-head">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <polygon points="50.00,4.00 63.47,17.47 82.53,17.47 82.53,36.53 96.00,50.00 82.53,63.47 82.53,82.53 63.47,82.53 50.00,96.00 36.53,82.53 17.47,82.53 17.47,63.47 4.00,50.00 17.47,36.53 17.47,17.47 36.53,17.47" fill="#0b4434" stroke="#d6b25e" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="50" r="27" fill="none" stroke="#d6b25e" stroke-opacity=".45" stroke-width="2"/>
+          <text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-family="Cairo, Tajawal, sans-serif" font-weight="800" font-size="40" fill="#f6e3a1">6</text>
+        </svg>
+        <div class="rank-label">المركز السادس</div>
+      </div>
+      <ul class="names">
+        <li><span class="nm">محمود العشماوي</span><span class="lead"></span><span class="amount"><b>100</b><span>جنيه</span></span></li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ═════════ Closing ═════════ -->
+  <footer class="closing">
+    <svg class="orn" viewBox="0 0 360 22" aria-hidden="true">
+      <path d="M8 11 H150" stroke="url(#gGold)" stroke-width="1.5"/>
+      <path d="M210 11 H352" stroke="url(#gGold)" stroke-width="1.5"/>
+      <circle cx="4" cy="11" r="2.5" fill="#d6b25e"/><circle cx="356" cy="11" r="2.5" fill="#d6b25e"/>
+      <polygon points="180,0 183.2,7.8 191,11 183.2,14.2 180,22 176.8,14.2 169,11 176.8,7.8" fill="#d6b25e"/>
+      <rect x="157" y="7" width="8" height="8" transform="rotate(45 161 11)" fill="none" stroke="#d6b25e" stroke-width="1.3"/>
+      <rect x="195" y="7" width="8" height="8" transform="rotate(45 199 11)" fill="none" stroke="#d6b25e" stroke-width="1.3"/>
+    </svg>
+    <p>
+      <span class="c1">مبروك للفائزين،</span>
+      <span class="c2">وكل من شارك فهو كاسب بالعلم والاجتهاد</span>
+    </p>
+  </footer>
+</main>
+
+<script>
+  // Fit the 1080px-wide poster to small screens. "?export" renders it at its true size.
+  (function () {
+    var root = document.documentElement;
+    if (/[?&]export\b/.test(location.search)) { root.classList.add('export'); return; }
+    var poster = document.querySelector('.poster');
+    function fit() {
+      var s = Math.min(1, (window.innerWidth - 32) / 1080);
+      poster.style.setProperty('--fit', s.toFixed(4));
+    }
+    fit();
+    window.addEventListener('resize', fit);
+  })();
+</script>
+</body>
+</html>
